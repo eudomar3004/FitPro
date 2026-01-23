@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tus logros y medallas - FitPro">
+    <title>Logros | FitPro</title>
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .achievements-header {
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .achievements-header h2 {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .achievements-header p {
+            color: var(--text-secondary);
+        }
+
+        .achievements-summary {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            text-align: center;
+        }
+
+        .summary-value {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .summary-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .achievements-section {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .section-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+        }
+
+        @media (min-width: 768px) {
+            .achievements-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .achievements-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .achievement-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            text-align: center;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .achievement-card.unlocked {
+            border-color: var(--color-primary);
+        }
+
+        .achievement-card.unlocked::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+        }
+
+        .achievement-card.locked {
+            opacity: 0.5;
+        }
+
+        .achievement-card.locked .achievement-icon {
+            filter: grayscale(1);
+        }
+
+        .achievement-icon {
+            font-size: 48px;
+            margin-bottom: var(--spacing-md);
+            display: block;
+        }
+
+        .achievement-name {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .achievement-desc {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .achievement-date {
+            font-size: var(--font-size-xs);
+            color: var(--color-accent);
+        }
+
+        .achievement-progress {
+            margin-top: var(--spacing-sm);
+        }
+
+        .achievement-progress-text {
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .achievement-card.featured {
+            grid-column: span 2;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            text-align: left;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 217, 255, 0.1));
+            border-color: var(--color-primary);
+        }
+
+        .achievement-card.featured .achievement-icon {
+            font-size: 64px;
+            margin-bottom: 0;
+        }
+
+        .achievement-card.featured .achievement-info {
+            flex: 1;
+        }
+
+        .level-card {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-xl);
+            text-align: center;
+            color: white;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .level-badge {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto var(--spacing-lg);
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .level-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .level-subtitle {
+            opacity: 0.9;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .level-progress {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .level-progress-bar {
+            height: 100%;
+            background: white;
+            border-radius: var(--radius-full);
+            width: 65%;
+        }
+
+        .level-xp {
+            font-size: var(--font-size-sm);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">💪</div>
+                    <span>FitPro</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Principal</span>
+                    <a href="dashboard.html" class="nav-item"><span
+                            class="nav-item-icon">🏠</span><span>Dashboard</span></a>
+                    <a href="contenido.html" class="nav-item"><span
+                            class="nav-item-icon">🎬</span><span>Contenido</span></a>
+                    <a href="comunidad.html" class="nav-item"><span
+                            class="nav-item-icon">👥</span><span>Comunidad</span></a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Mi Progreso</span>
+                    <a href="estadisticas.html" class="nav-item"><span
+                            class="nav-item-icon">📊</span><span>Estadísticas</span></a>
+                    <a href="logros.html" class="nav-item active"><span
+                            class="nav-item-icon">🏆</span><span>Logros</span></a>
+                    <a href="#" class="nav-item"><span class="nav-item-icon">📸</span><span>Mi Transformación</span></a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Cuenta</span>
+                    <a href="configuracion.html" class="nav-item"><span
+                            class="nav-item-icon">⚙️</span><span>Configuración</span></a>
+                    <a href="index.html" class="nav-item"><span class="nav-item-icon">🚪</span><span>Cerrar
+                            Sesión</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar">MG</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">María García</div>
+                        <div class="sidebar-user-plan">Plan Reto 21D</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle">☰</button>
+                    <h1 class="dashboard-header-title">Logros</h1>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="icon-btn notification-dot" onclick="toggleNotifications()">🔔</button>
+                    <button class="icon-btn">👤</button>
+                </div>
+            </header>
+
+            <div class="dashboard-page">
+                <!-- Level Card -->
+                <div class="level-card">
+                    <div class="level-badge">🥇</div>
+                    <h2 class="level-title">Nivel 5 - Guerrero Fitness</h2>
+                    <p class="level-subtitle">Estás en el top 15% de la comunidad</p>
+                    <div class="level-progress">
+                        <div class="level-progress-bar"></div>
+                    </div>
+                    <div class="level-xp">1,750 / 2,500 XP para el siguiente nivel</div>
+                </div>
+
+                <!-- Summary -->
+                <div class="achievements-summary">
+                    <div class="summary-item">
+                        <div class="summary-value">12</div>
+                        <div class="summary-label">Logros Desbloqueados</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value">1,750</div>
+                        <div class="summary-label">Puntos XP</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value">15</div>
+                        <div class="summary-label">Días de Racha</div>
+                    </div>
+                </div>
+
+                <!-- Featured Achievement -->
+                <div class="achievements-section">
+                    <h3 class="section-title">⭐ Logro Más Reciente</h3>
+                    <div class="achievement-card featured unlocked">
+                        <span class="achievement-icon">🔥</span>
+                        <div class="achievement-info">
+                            <h4 class="achievement-name">2 Semanas Imparable</h4>
+                            <p class="achievement-desc">Completaste 14 días consecutivos de entrenamiento sin faltar
+                                ninguno. ¡Eres una máquina!</p>
+                            <span class="achievement-date">Desbloqueado hoy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unlocked Achievements -->
+                <div class="achievements-section">
+                    <h3 class="section-title">🏆 Logros Desbloqueados</h3>
+                    <div class="achievements-grid">
+                        <div class="achievement-card unlocked">
+                            <span class="achievement-icon">🌟</span>
+                            <h4 class="achievement-name">Primer Paso</h4>
+                            <p class="achievement-desc">Completaste tu primer entrenamiento</p>
+                            <span class="achievement-date">Día 1</span>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <span class="achievement-icon">📅</span>
+                            <h4 class="achievement-name">Una Semana</h4>
+                            <p class="achievement-desc">7 días de entrenamiento completados</p>
+                            <span class="achievement-date">Día 7</span>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <span class="achievement-icon">💪</span>
+                            <h4 class="achievement-name">10 Workouts</h4>
+                            <p class="achievement-desc">Completaste 10 entrenamientos</p>
+                            <span class="achievement-date">Día 10</span>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <span class="achievement-icon">🔥</span>
+                            <h4 class="achievement-name">5,000 Calorías</h4>
+                            <p class="achievement-desc">Quemaste 5,000 calorías en total</p>
+                            <span class="achievement-date">Día 9</span>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <span class="achievement-icon">👥</span>
+                            <h4 class="achievement-name">Social Butterfly</h4>
+                            <p class="achievement-desc">Publicaste tu primer progreso</p>
+                            <span class="achievement-date">Día 3</span>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <span class="achievement-icon">🥗</span>
+                            <h4 class="achievement-name">Nutrición Pro</h4>
+                            <p class="achievement-desc">Seguiste el plan de alimentación 7 días</p>
+                            <span class="achievement-date">Día 8</span>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <span class="achievement-icon">⏰</span>
+                            <h4 class="achievement-name">Madrugador</h4>
+                            <p class="achievement-desc">Entrenaste antes de las 7 AM</p>
+                            <span class="achievement-date">Día 5</span>
+                        </div>
+                        <div class="achievement-card unlocked">
+                            <span class="achievement-icon">❤️</span>
+                            <h4 class="achievement-name">Motivador</h4>
+                            <p class="achievement-desc">Recibiste 10 likes en tus publicaciones</p>
+                            <span class="achievement-date">Día 12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Locked Achievements -->
+                <div class="achievements-section">
+                    <h3 class="section-title">🔒 Próximos Logros</h3>
+                    <div class="achievements-grid">
+                        <div class="achievement-card locked">
+                            <span class="achievement-icon">🏁</span>
+                            <h4 class="achievement-name">Finisher</h4>
+                            <p class="achievement-desc">Completa el Reto 21D</p>
+                            <div class="achievement-progress">
+                                <div class="achievement-progress-text">15/21 días</div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" style="width: 71%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="achievement-card locked">
+                            <span class="achievement-icon">🔥</span>
+                            <h4 class="achievement-name">10,000 Calorías</h4>
+                            <p class="achievement-desc">Quema 10,000 calorías totales</p>
+                            <div class="achievement-progress">
+                                <div class="achievement-progress-text">8,450/10,000 kcal</div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" style="width: 84%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="achievement-card locked">
+                            <span class="achievement-icon">📹</span>
+                            <h4 class="achievement-name">Video Star</h4>
+                            <p class="achievement-desc">Mira todos los videos del reto</p>
+                            <div class="achievement-progress">
+                                <div class="achievement-progress-text">12/21 videos</div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" style="width: 57%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="achievement-card locked">
+                            <span class="achievement-icon">👑</span>
+                            <h4 class="achievement-name">Top 10</h4>
+                            <p class="achievement-desc">Entra al top 10 del leaderboard</p>
+                            <div class="achievement-progress">
+                                <div class="achievement-progress-text">Posición actual: #4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav">
+            <a href="dashboard.html" class="mobile-nav-item"><span
+                    class="mobile-nav-item-icon">🏠</span><span>Inicio</span></a>
+            <a href="contenido.html" class="mobile-nav-item"><span
+                    class="mobile-nav-item-icon">🎬</span><span>Contenido</span></a>
+            <a href="comunidad.html" class="mobile-nav-item"><span
+                    class="mobile-nav-item-icon">👥</span><span>Comunidad</span></a>
+            <a href="logros.html" class="mobile-nav-item active"><span
+                    class="mobile-nav-item-icon">🏆</span><span>Logros</span></a>
+        </nav>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div class="modal-backdrop" id="notificationsModal" onclick="toggleNotifications()">
+        <div class="modal" onclick="event.stopPropagation()" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🔔 Notificaciones</h3>
+                <button class="modal-close" onclick="toggleNotifications()">✕</button>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <div style="display: flex; flex-direction: column;">
+                    <div
+                        style="display: flex; gap: var(--spacing-md); padding: var(--spacing-md); border-bottom: 1px solid var(--border-color); background: rgba(255,107,53,0.1);">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,107,53,0.2); display: flex; align-items: center; justify-content: center;">
+                            🏋️</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">¡Hora de entrenar!</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">Tu entrenamiento
+                                del día 15 te espera</div>
+                            <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">Hace
+                                2 horas</div>
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; gap: var(--spacing-md); padding: var(--spacing-md); border-bottom: 1px solid var(--border-color);">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(0,200,83,0.2); display: flex; align-items: center; justify-content: center;">
+                            🏆</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">¡Nuevo logro desbloqueado!</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">2 Semanas
+                                Imparable</div>
+                            <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">Hoy
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: var(--spacing-md); padding: var(--spacing-md);">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(0,217,255,0.2); display: flex; align-items: center; justify-content: center;">
+                            🎯</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">¡Casi llegas al nivel 6!</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">Te faltan 750 XP
+                            </div>
+                            <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">Ayer
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/ai-assistant.js"></script>
+    <script>
+        function toggleNotifications() {
+            document.getElementById('notificationsModal').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

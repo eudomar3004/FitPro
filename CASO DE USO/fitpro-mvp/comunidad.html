@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comunidad FitPro - Comparte tu progreso y conecta con otros miembros.">
+    <title>Comunidad | FitPro</title>
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/comunidad.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">💪</div>
+                    <span>FitPro</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Principal</span>
+                    <a href="dashboard.html" class="nav-item">
+                        <span class="nav-item-icon">🏠</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="contenido.html" class="nav-item">
+                        <span class="nav-item-icon">🎬</span>
+                        <span>Contenido</span>
+                    </a>
+                    <a href="comunidad.html" class="nav-item active">
+                        <span class="nav-item-icon">👥</span>
+                        <span>Comunidad</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Mi Progreso</span>
+                    <a href="estadisticas.html" class="nav-item">
+                        <span class="nav-item-icon">📊</span>
+                        <span>Estadísticas</span>
+                    </a>
+                    <a href="logros.html" class="nav-item">
+                        <span class="nav-item-icon">🏆</span>
+                        <span>Logros</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Cuenta</span>
+                    <a href="configuracion.html" class="nav-item">
+                        <span class="nav-item-icon">⚙️</span>
+                        <span>Configuración</span>
+                    </a>
+                    <a href="index.html" class="nav-item">
+                        <span class="nav-item-icon">🚪</span>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar">MG</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">María García</div>
+                        <div class="sidebar-user-plan">Plan Reto 21D</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay"></div>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle">☰</button>
+                    <h1 class="dashboard-header-title">Comunidad</h1>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="icon-btn notification-dot" onclick="toggleNotifications()">🔔</button>
+                    <a href="configuracion.html" class="icon-btn">👤</a>
+                </div>
+            </header>
+
+            <div class="dashboard-page">
+                <div class="community-layout">
+                    <!-- Main Feed -->
+                    <div class="community-feed">
+                        <!-- Post Creator -->
+                        <div class="post-creator">
+                            <div class="post-creator-header">
+                                <div class="post-creator-avatar">MG</div>
+                                <div class="post-creator-input">
+                                    <textarea
+                                        placeholder="¿Cómo va tu día de entrenamiento? Comparte tu progreso..."></textarea>
+                                </div>
+                            </div>
+                            <div class="post-creator-actions">
+                                <div class="post-creator-buttons">
+                                    <button class="post-creator-btn" title="Añadir foto">📷</button>
+                                    <button class="post-creator-btn" title="Añadir video">🎬</button>
+                                    <button class="post-creator-btn" title="Check-in">📍</button>
+                                </div>
+                                <button class="btn btn-primary btn-sm">Publicar</button>
+                            </div>
+                        </div>
+
+                        <!-- Post Feed -->
+                        <div class="post-feed">
+                            <!-- Post 1 -->
+                            <article class="post-card">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="post-avatar">CR</div>
+                                        <div class="post-author-info">
+                                            <h4>Carlos Rodríguez</h4>
+                                            <p>Hace 2 horas • Día 18 del Reto</p>
+                                        </div>
+                                    </div>
+                                    <button class="post-menu">⋮</button>
+                                </div>
+                                <div class="post-content">
+                                    <p class="post-text">
+                                        🔥 ¡Día 18 completado! Hoy el HIIT me dejó destruido pero feliz.
+                                        Cada día me siento más fuerte. La comunidad me motiva muchísimo,
+                                        gracias a todos por el apoyo! 💪
+                                    </p>
+                                    <div class="post-image">
+                                        <img src="assets/man-hiit.jpg" alt="Post Workout Selfie">
+                                    </div>
+                                </div>
+                                <div class="post-stats">
+                                    <span>❤️ 24 me gusta</span>
+                                    <span>💬 8 comentarios</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="post-action liked">❤️ Me gusta</button>
+                                    <button class="post-action">💬 Comentar</button>
+                                    <button class="post-action">📤 Compartir</button>
+                                </div>
+                                <div class="post-comments">
+                                    <div class="comment">
+                                        <div class="comment-avatar">LP</div>
+                                        <div class="comment-content">
+                                            <div class="comment-bubble">
+                                                <span class="comment-author">Laura Pérez</span>
+                                                <p class="comment-text">¡Increíble Carlos! Sigue así 💪🔥</p>
+                                            </div>
+                                            <div class="comment-meta">
+                                                <span>Hace 1h</span>
+                                                <span>Me gusta</span>
+                                                <span>Responder</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Post 2 -->
+                            <article class="post-card">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="post-avatar">AP</div>
+                                        <div class="post-author-info">
+                                            <h4>Ana Martínez</h4>
+                                            <p>Hace 5 horas • Día 21 del Reto</p>
+                                        </div>
+                                    </div>
+                                    <button class="post-menu">⋮</button>
+                                </div>
+                                <div class="post-content">
+                                    <p class="post-text">
+                                        🎉 ¡LO LOGRÉ! 21 días completados. Mi transformación: -5.2 kg,
+                                        más energía, mejor sueño y una mentalidad completamente diferente.
+                                        <br><br>
+                                        Este programa cambió mi vida. Gracias @CoachFitPro por todo el
+                                        apoyo y a esta comunidad increíble. ¡Nos vemos en el próximo reto! 🚀
+                                    </p>
+                                    <div class="post-image">
+                                        <img src="assets/fitness-couple.png" alt="Transformación">
+                                    </div>
+                                </div>
+                                <div class="post-stats">
+                                    <span>❤️ 89 me gusta</span>
+                                    <span>💬 32 comentarios</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="post-action">❤️ Me gusta</button>
+                                    <button class="post-action">💬 Comentar</button>
+                                    <button class="post-action">📤 Compartir</button>
+                                </div>
+                            </article>
+
+                            <!-- Post 3 -->
+                            <article class="post-card">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="post-avatar"
+                                            style="background: linear-gradient(135deg, #FFD700, #FFA500);">👑</div>
+                                        <div class="post-author-info">
+                                            <h4>Coach FitPro <span class="badge badge-primary"
+                                                    style="margin-left: 8px;">Coach</span></h4>
+                                            <p>Hace 8 horas</p>
+                                        </div>
+                                    </div>
+                                    <button class="post-menu">⋮</button>
+                                </div>
+                                <div class="post-content">
+                                    <p class="post-text">
+                                        💥 ¡ATENCIÓN GUERREROS!
+                                        <br><br>
+                                        Mañana tenemos sesión de coaching en vivo a las 7 PM (hora local).
+                                        Tema: "Cómo superar las mesetas de progreso"
+                                        <br><br>
+                                        ¡No se lo pierdan! El link estará disponible en la sección de contenido.
+                                        Dejen sus preguntas aquí abajo 👇
+                                    </p>
+                                </div>
+                                <div class="post-stats">
+                                    <span>❤️ 156 me gusta</span>
+                                    <span>💬 47 comentarios</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="post-action liked">❤️ Me gusta</button>
+                                    <button class="post-action">💬 Comentar</button>
+                                    <button class="post-action">📤 Compartir</button>
+                                </div>
+                            </article>
+
+                            <!-- Post 4 -->
+                            <article class="post-card">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="post-avatar">JL</div>
+                                        <div class="post-author-info">
+                                            <h4>Jorge López</h4>
+                                            <p>Ayer • Día 10 del Reto</p>
+                                        </div>
+                                    </div>
+                                    <button class="post-menu">⋮</button>
+                                </div>
+                                <div class="post-content">
+                                    <p class="post-text">
+                                        Pregunta rápida: ¿Alguien más siente que el día 10 es el más difícil?
+                                        Estoy en ese punto donde quiero rendirme pero sé que no debo.
+                                        Necesito motivación 😅
+                                    </p>
+                                </div>
+                                <div class="post-stats">
+                                    <span>❤️ 45 me gusta</span>
+                                    <span>💬 28 comentarios</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="post-action">❤️ Me gusta</button>
+                                    <button class="post-action">💬 Comentar</button>
+                                    <button class="post-action">📤 Compartir</button>
+                                </div>
+                                <div class="post-comments">
+                                    <div class="comment">
+                                        <div class="comment-avatar">MG</div>
+                                        <div class="comment-content">
+                                            <div class="comment-bubble">
+                                                <span class="comment-author">María García</span>
+                                                <p class="comment-text">¡Tú puedes Jorge! El día 10 es cuando el cuerpo
+                                                    empieza a adaptarse.
+                                                    Después de esta semana todo fluye mejor 💪</p>
+                                            </div>
+                                            <div class="comment-meta">
+                                                <span>Hace 18h</span>
+                                                <span>Me gusta</span>
+                                                <span>Responder</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Community Sidebar -->
+                    <div class="community-sidebar">
+                        <!-- Leaderboard -->
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-card-title">🏆 Top de la Semana</h3>
+                            <div class="leaderboard">
+                                <div class="leaderboard-item">
+                                    <div class="leaderboard-rank gold">1</div>
+                                    <div class="leaderboard-avatar">AM</div>
+                                    <div class="leaderboard-info">
+                                        <div class="leaderboard-name">Ana Martínez</div>
+                                        <div class="leaderboard-points">2,450 pts</div>
+                                    </div>
+                                </div>
+                                <div class="leaderboard-item">
+                                    <div class="leaderboard-rank silver">2</div>
+                                    <div class="leaderboard-avatar">CR</div>
+                                    <div class="leaderboard-info">
+                                        <div class="leaderboard-name">Carlos Rodríguez</div>
+                                        <div class="leaderboard-points">2,180 pts</div>
+                                    </div>
+                                </div>
+                                <div class="leaderboard-item">
+                                    <div class="leaderboard-rank bronze">3</div>
+                                    <div class="leaderboard-avatar">LP</div>
+                                    <div class="leaderboard-info">
+                                        <div class="leaderboard-name">Laura Pérez</div>
+                                        <div class="leaderboard-points">1,920 pts</div>
+                                    </div>
+                                </div>
+                                <div class="leaderboard-item">
+                                    <div class="leaderboard-rank default">4</div>
+                                    <div class="leaderboard-avatar">MG</div>
+                                    <div class="leaderboard-info">
+                                        <div class="leaderboard-name">María García (Tú)</div>
+                                        <div class="leaderboard-points">1,750 pts</div>
+                                    </div>
+                                </div>
+                                <div class="leaderboard-item">
+                                    <div class="leaderboard-rank default">5</div>
+                                    <div class="leaderboard-avatar">JL</div>
+                                    <div class="leaderboard-info">
+                                        <div class="leaderboard-name">Jorge López</div>
+                                        <div class="leaderboard-points">1,520 pts</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Members -->
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-card-title">🟢 Miembros Activos</h3>
+                            <div class="active-members">
+                                <div class="active-member">
+                                    <div class="active-member-avatar">AM</div>
+                                    <div class="active-member-status"></div>
+                                </div>
+                                <div class="active-member">
+                                    <div class="active-member-avatar">CR</div>
+                                    <div class="active-member-status"></div>
+                                </div>
+                                <div class="active-member">
+                                    <div class="active-member-avatar">LP</div>
+                                    <div class="active-member-status"></div>
+                                </div>
+                                <div class="active-member">
+                                    <div class="active-member-avatar">JL</div>
+                                    <div class="active-member-status"></div>
+                                </div>
+                                <div class="active-member">
+                                    <div class="active-member-avatar">RP</div>
+                                    <div class="active-member-status"></div>
+                                </div>
+                                <div class="active-member">
+                                    <div class="active-member-avatar"
+                                        style="background: var(--bg-surface); border: 1px dashed var(--text-muted);">+18
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Wall -->
+                        <div class="sidebar-card">
+                            <h3 class="sidebar-card-title">📸 Muro de Progreso</h3>
+                            <div class="progress-wall">
+                                <div class="progress-thumbnail"><span class="progress-thumbnail-icon">🏋️</span></div>
+                                <div class="progress-thumbnail"><span class="progress-thumbnail-icon">💪</span></div>
+                                <div class="progress-thumbnail"><span class="progress-thumbnail-icon">🎉</span></div>
+                                <div class="progress-thumbnail"><span class="progress-thumbnail-icon">🔥</span></div>
+                                <div class="progress-thumbnail"><span class="progress-thumbnail-icon">⚡</span></div>
+                                <div class="progress-thumbnail"><span class="progress-thumbnail-icon">🏆</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <span class="mobile-nav-item-icon">🏠</span>
+                <span>Inicio</span>
+            </a>
+            <a href="contenido.html" class="mobile-nav-item">
+                <span class="mobile-nav-item-icon">🎬</span>
+                <span>Contenido</span>
+            </a>
+            <a href="comunidad.html" class="mobile-nav-item active">
+                <span class="mobile-nav-item-icon">👥</span>
+                <span>Comunidad</span>
+            </a>
+            <a href="configuracion.html" class="mobile-nav-item">
+                <span class="mobile-nav-item-icon">👤</span>
+                <span>Perfil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div class="modal-backdrop" id="notificationsModal" onclick="toggleNotifications()">
+        <div class="modal" onclick="event.stopPropagation()" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🔔 Notificaciones</h3>
+                <button class="modal-close" onclick="toggleNotifications()">✕</button>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <div style="display: flex; flex-direction: column;">
+                    <div
+                        style="display: flex; gap: var(--spacing-md); padding: var(--spacing-md); border-bottom: 1px solid var(--border-color); background: rgba(255,107,53,0.1);">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,107,53,0.2); display: flex; align-items: center; justify-content: center;">
+                            🏋️</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">¡Hora de entrenar!</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">Tu entrenamiento
+                                del día 15 te espera</div>
+                            <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">Hace
+                                2 horas</div>
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; gap: var(--spacing-md); padding: var(--spacing-md); border-bottom: 1px solid var(--border-color);">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(0,217,255,0.2); display: flex; align-items: center; justify-content: center;">
+                            💬</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">Carlos comentó tu progreso</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">"¡Increíble
+                                avance! Sigue así 💪"</div>
+                            <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">Hace
+                                5 horas</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/ai-assistant.js"></script>
+    <script>
+        function toggleNotifications() {
+            document.getElementById('notificationsModal').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

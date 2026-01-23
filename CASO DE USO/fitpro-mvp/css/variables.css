@@ -1,0 +1,134 @@
+/* ============================================
+   FitPro MVP - Variables de Personalización
+   ============================================
+   Modifica estas variables para personalizar
+   la plataforma con los colores de tu marca
+   ============================================ */
+
+:root {
+  /* ===== COLORES PRINCIPALES ===== */
+  /* Cambia estos colores para tu marca */
+  --color-primary: #FF6B35;           /* Naranja energético - CTAs principales */
+  --color-primary-dark: #E55A2B;      /* Hover del primario */
+  --color-primary-light: #FF8A5C;     /* Versión clara */
+  
+  --color-secondary: #1A1A2E;         /* Azul oscuro - Fondos */
+  --color-secondary-dark: #12121F;    /* Más oscuro */
+  --color-secondary-light: #252542;   /* Más claro */
+  
+  --color-accent: #00D9FF;            /* Cyan vibrante - Highlights */
+  --color-accent-dark: #00B8D9;       /* Hover del acento */
+  --color-accent-glow: rgba(0, 217, 255, 0.3);
+  
+  /* ===== COLORES SEMÁNTICOS ===== */
+  --color-success: #00C853;           /* Verde - Progreso, logros */
+  --color-success-light: #69F0AE;
+  --color-warning: #FFB300;           /* Amarillo - Alertas */
+  --color-error: #FF5252;             /* Rojo - Errores */
+  
+  /* ===== FONDOS ===== */
+  --bg-primary: #0F0F1A;              /* Fondo principal */
+  --bg-secondary: #1A1A2E;            /* Fondo secundario */
+  --bg-surface: #1E1E32;              /* Tarjetas, modales */
+  --bg-surface-hover: #252542;        /* Hover de superficies */
+  --bg-card: linear-gradient(145deg, #1E1E32 0%, #252542 100%);
+  
+  /* ===== TEXTOS ===== */
+  --text-primary: #FFFFFF;            /* Texto principal */
+  --text-secondary: #B0B0C0;          /* Texto secundario */
+  --text-muted: #6B6B80;              /* Texto deshabilitado */
+  --text-inverse: #0F0F1A;            /* Texto sobre fondos claros */
+  
+  /* ===== BORDES ===== */
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-hover: rgba(255, 255, 255, 0.15);
+  --border-accent: var(--color-accent);
+  
+  /* ===== TIPOGRAFÍA ===== */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;            /* 12px */
+  --font-size-sm: 0.875rem;           /* 14px */
+  --font-size-base: 1rem;             /* 16px */
+  --font-size-lg: 1.125rem;           /* 18px */
+  --font-size-xl: 1.25rem;            /* 20px */
+  --font-size-2xl: 1.5rem;            /* 24px */
+  --font-size-3xl: 2rem;              /* 32px */
+  --font-size-4xl: 2.5rem;            /* 40px */
+  --font-size-5xl: 3.5rem;            /* 56px */
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* ===== ESPACIADO ===== */
+  --spacing-xs: 0.25rem;              /* 4px */
+  --spacing-sm: 0.5rem;               /* 8px */
+  --spacing-md: 1rem;                 /* 16px */
+  --spacing-lg: 1.5rem;               /* 24px */
+  --spacing-xl: 2rem;                 /* 32px */
+  --spacing-2xl: 3rem;                /* 48px */
+  --spacing-3xl: 4rem;                /* 64px */
+  --spacing-4xl: 6rem;                /* 96px */
+  
+  /* ===== BORDES REDONDEADOS ===== */
+  --radius-sm: 0.375rem;              /* 6px */
+  --radius-md: 0.5rem;                /* 8px */
+  --radius-lg: 0.75rem;               /* 12px */
+  --radius-xl: 1rem;                  /* 16px */
+  --radius-2xl: 1.5rem;               /* 24px */
+  --radius-full: 9999px;              /* Círculo */
+  
+  /* ===== SOMBRAS ===== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 30px var(--color-accent-glow);
+  --shadow-glow-primary: 0 0 30px rgba(255, 107, 53, 0.3);
+  
+  /* ===== TRANSICIONES ===== */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+  --transition-bounce: 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* ===== Z-INDEX ===== */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  
+  /* ===== LAYOUT ===== */
+  --container-max: 1200px;
+  --sidebar-width: 280px;
+  --header-height: 70px;
+  --mobile-nav-height: 70px;
+}
+
+/* ===== DARK MODE (por defecto) ===== */
+[data-theme="dark"] {
+  --bg-primary: #0F0F1A;
+  --bg-secondary: #1A1A2E;
+  --bg-surface: #1E1E32;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B0C0;
+}
+
+/* ===== LIGHT MODE (opcional) ===== */
+[data-theme="light"] {
+  --bg-primary: #F5F7FA;
+  --bg-secondary: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --text-primary: #1A1A2E;
+  --text-secondary: #6B6B80;
+  --border-color: rgba(0, 0, 0, 0.08);
+}

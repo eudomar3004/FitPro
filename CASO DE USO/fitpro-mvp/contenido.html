@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Biblioteca de contenido - Videos, planes de alimentación y recursos descargables.">
+    <title>Contenido | FitPro</title>
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/contenido.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">💪</div>
+                    <span>FitPro</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Principal</span>
+                    <a href="dashboard.html" class="nav-item">
+                        <span class="nav-item-icon">🏠</span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="contenido.html" class="nav-item active">
+                        <span class="nav-item-icon">🎬</span>
+                        <span>Contenido</span>
+                    </a>
+                    <a href="comunidad.html" class="nav-item">
+                        <span class="nav-item-icon">👥</span>
+                        <span>Comunidad</span>
+                        <span class="nav-item-badge">3</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Mi Progreso</span>
+                    <a href="estadisticas.html" class="nav-item">
+                        <span class="nav-item-icon">📊</span>
+                        <span>Estadísticas</span>
+                    </a>
+                    <a href="logros.html" class="nav-item">
+                        <span class="nav-item-icon">🏆</span>
+                        <span>Logros</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Cuenta</span>
+                    <a href="configuracion.html" class="nav-item">
+                        <span class="nav-item-icon">⚙️</span>
+                        <span>Configuración</span>
+                    </a>
+                    <a href="index.html" class="nav-item">
+                        <span class="nav-item-icon">🚪</span>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar">MG</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">María García</div>
+                        <div class="sidebar-user-plan">Plan Reto 21D</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay"></div>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle">☰</button>
+                    <h1 class="dashboard-header-title">Biblioteca de Contenido</h1>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="icon-btn notification-dot" onclick="toggleNotifications()">🔔</button>
+                    <a href="configuracion.html" class="icon-btn">👤</a>
+                </div>
+            </header>
+
+            <div class="dashboard-page">
+                <!-- Tabs -->
+                <div class="content-tabs">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="entrenamientos">🏋️ Entrenamientos</button>
+                        <button class="tab" data-tab="nutricion">🥗 Nutrición</button>
+                        <button class="tab" data-tab="recursos">📄 Recursos</button>
+                    </div>
+                </div>
+
+                <!-- Filter Tags -->
+                <div class="content-filter">
+                    <button class="filter-tag active">Todos</button>
+                    <button class="filter-tag">Principiante</button>
+                    <button class="filter-tag">Intermedio</button>
+                    <button class="filter-tag">Avanzado</button>
+                    <button class="filter-tag">HIIT</button>
+                    <button class="filter-tag">Fuerza</button>
+                    <button class="filter-tag">Cardio</button>
+                </div>
+
+                <!-- Videos Grid -->
+                <div class="content-library-grid" id="entrenamientos">
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="assets/man-hero.png" alt="HIIT Workout">
+                            <div class="video-play-btn">▶</div>
+                            <span class="video-duration">25:30</span>
+                            <span class="badge badge-primary video-badge">DÍA 15</span>
+                        </div>
+                        <div class="video-content">
+                            <h3 class="video-title">HIIT Quema Grasa Intenso</h3>
+                            <div class="video-meta">
+                                <span class="video-meta-item">🔥 Alto</span>
+                                <span class="video-meta-item">⏱️ 25 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="assets/man-core-new.jpg" alt="Core Workout">
+                            <div class="video-play-btn">▶</div>
+                            <span class="video-duration">20:15</span>
+                            <span class="badge badge-success video-badge">✓</span>
+                        </div>
+                        <div class="video-content">
+                            <h3 class="video-title">Core Intenso - Abdominales</h3>
+                            <div class="video-meta">
+                                <span class="video-meta-item">🔥 Medio</span>
+                                <span class="video-meta-item">⏱️ 20 min</span>
+                            </div>
+                            <div class="video-progress">
+                                <div class="video-progress-bar">
+                                    <div class="video-progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="assets/man-legs-new.jpg" alt="Legs Workout">
+                            <div class="video-play-btn">▶</div>
+                            <span class="video-duration">30:00</span>
+                        </div>
+                        <div class="video-content">
+                            <h3 class="video-title">Piernas y Glúteos Power</h3>
+                            <div class="video-meta">
+                                <span class="video-meta-item">🔥 Alto</span>
+                                <span class="video-meta-item">⏱️ 30 min</span>
+                            </div>
+                            <div class="video-progress">
+                                <div class="video-progress-bar">
+                                    <div class="video-progress-fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="assets/man-stretch-new.jpg" alt="Stretching">
+                            <div class="video-play-btn">▶</div>
+                            <span class="video-duration">15:00</span>
+                        </div>
+                        <div class="video-content">
+                            <h3 class="video-title">Stretching y Recuperación</h3>
+                            <div class="video-meta">
+                                <span class="video-meta-item">🔥 Bajo</span>
+                                <span class="video-meta-item">⏱️ 15 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="assets/man-cardio-new.jpg" alt="Cardio Workout">
+                            <div class="video-play-btn">▶</div>
+                            <span class="video-duration">22:45</span>
+                        </div>
+                        <div class="video-content">
+                            <h3 class="video-title">Cardio Sin Saltos</h3>
+                            <div class="video-meta">
+                                <span class="video-meta-item">🔥 Medio</span>
+                                <span class="video-meta-item">⏱️ 22 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="assets/man-fullbody-new.jpg" alt="Full Body Workout">
+                            <div class="video-play-btn">▶</div>
+                            <span class="video-duration">18:30</span>
+                        </div>
+                        <div class="video-content">
+                            <h3 class="video-title">Full Body Express</h3>
+                            <div class="video-meta">
+                                <span class="video-meta-item">🔥 Alto</span>
+                                <span class="video-meta-item">⏱️ 18 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nutrition Section -->
+                <div class="nutrition-section" id="nutricion" style="display: none;">
+                    <h2 style="margin-bottom: var(--spacing-lg);">Plan de Alimentación - Semana 3</h2>
+
+                    <div class="nutrition-grid">
+                        <div class="meal-card">
+                            <div class="meal-image-header">
+                                <img src="assets/food-breakfast.jpg" alt="Desayuno">
+                                <div class="meal-image-overlay">
+                                    <h4 class="meal-title-overlay">Desayuno</h4>
+                                    <span class="meal-time-overlay">7:00 - 9:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="meal-content-body">
+                                <div class="meal-items">
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Avena con frutas</span>
+                                        <span class="meal-calories">320 kcal</span>
+                                    </div>
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">2 huevos revueltos</span>
+                                        <span class="meal-calories">180 kcal</span>
+                                    </div>
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Café o té verde</span>
+                                        <span class="meal-calories">5 kcal</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="meal-total">
+                                <span>Total</span>
+                                <span style="color: var(--color-accent);">505 kcal</span>
+                            </div>
+                        </div>
+
+                        <div class="meal-card">
+                            <div class="meal-image-header">
+                                <img src="assets/food-lunch.jpg" alt="Almuerzo">
+                                <div class="meal-image-overlay">
+                                    <h4 class="meal-title-overlay">Almuerzo</h4>
+                                    <span class="meal-time-overlay">12:00 - 2:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="meal-content-body">
+                                <div class="meal-items">
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Pechuga de pollo</span>
+                                        <span class="meal-calories">280 kcal</span>
+                                    </div>
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Arroz integral</span>
+                                        <span class="meal-calories">200 kcal</span>
+                                    </div>
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Ensalada mixta</span>
+                                        <span class="meal-calories">80 kcal</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="meal-total">
+                                <span>Total</span>
+                                <span style="color: var(--color-accent);">560 kcal</span>
+                            </div>
+                        </div>
+
+                        <div class="meal-card">
+                            <div class="meal-image-header">
+                                <img src="assets/food-snack.jpg" alt="Snack">
+                                <div class="meal-image-overlay">
+                                    <h4 class="meal-title-overlay">Snack</h4>
+                                    <span class="meal-time-overlay">4:00 - 5:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="meal-content-body">
+                                <div class="meal-items">
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Yogur griego</span>
+                                        <span class="meal-calories">150 kcal</span>
+                                    </div>
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Almendras (15g)</span>
+                                        <span class="meal-calories">90 kcal</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="meal-total">
+                                <span>Total</span>
+                                <span style="color: var(--color-accent);">240 kcal</span>
+                            </div>
+                        </div>
+
+                        <div class="meal-card">
+                            <div class="meal-image-header">
+                                <img src="assets/food-dinner.jpg" alt="Cena">
+                                <div class="meal-image-overlay">
+                                    <h4 class="meal-title-overlay">Cena</h4>
+                                    <span class="meal-time-overlay">7:00 - 9:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="meal-content-body">
+                                <div class="meal-items">
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Salmón al horno</span>
+                                        <span class="meal-calories">350 kcal</span>
+                                    </div>
+                                    <div class="meal-item">
+                                        <span class="meal-item-name">Vegetales asados</span>
+                                        <span class="meal-calories">120 kcal</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="meal-total">
+                                <span>Total</span>
+                                <span style="color: var(--color-accent);">470 kcal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources Section -->
+                <div id="recursos" style="display: none;">
+                    <h2 style="margin-bottom: var(--spacing-lg);">Recursos Descargables</h2>
+
+                    <div style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                        <div class="resource-card">
+                            <div class="resource-icon pdf">📕</div>
+                            <div class="resource-info">
+                                <h4 class="resource-title">Guía de Inicio del Reto 21D</h4>
+                                <span class="resource-meta">PDF • 2.4 MB</span>
+                            </div>
+                            <div class="resource-action">⬇️</div>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon nutrition">📗</div>
+                            <div class="resource-info">
+                                <h4 class="resource-title">Recetario Fitness - 50 Recetas</h4>
+                                <span class="resource-meta">PDF • 8.1 MB</span>
+                            </div>
+                            <div class="resource-action">⬇️</div>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon pdf">📘</div>
+                            <div class="resource-info">
+                                <h4 class="resource-title">Lista de Compras Semana 1-3</h4>
+                                <span class="resource-meta">PDF • 1.2 MB</span>
+                            </div>
+                            <div class="resource-action">⬇️</div>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon nutrition">📙</div>
+                            <div class="resource-info">
+                                <h4 class="resource-title">Guía de Macros y Calorías</h4>
+                                <span class="resource-meta">PDF • 3.5 MB</span>
+                            </div>
+                            <div class="resource-action">⬇️</div>
+                        </div>
+
+                        <div class="resource-card">
+                            <div class="resource-icon pdf">📓</div>
+                            <div class="resource-info">
+                                <h4 class="resource-title">Plantilla de Seguimiento</h4>
+                                <span class="resource-meta">PDF • 0.8 MB</span>
+                            </div>
+                            <div class="resource-action">⬇️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <span class="mobile-nav-item-icon">🏠</span>
+                <span>Inicio</span>
+            </a>
+            <a href="contenido.html" class="mobile-nav-item active">
+                <span class="mobile-nav-item-icon">🎬</span>
+                <span>Contenido</span>
+            </a>
+            <a href="comunidad.html" class="mobile-nav-item">
+                <span class="mobile-nav-item-icon">👥</span>
+                <span>Comunidad</span>
+            </a>
+            <a href="configuracion.html" class="mobile-nav-item">
+                <span class="mobile-nav-item-icon">👤</span>
+                <span>Perfil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div class="modal-backdrop" id="notificationsModal" onclick="toggleNotifications()">
+        <div class="modal" onclick="event.stopPropagation()" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🔔 Notificaciones</h3>
+                <button class="modal-close" onclick="toggleNotifications()">✕</button>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <div style="display: flex; flex-direction: column;">
+                    <div
+                        style="display: flex; gap: var(--spacing-md); padding: var(--spacing-md); border-bottom: 1px solid var(--border-color); background: rgba(255,107,53,0.1);">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,107,53,0.2); display: flex; align-items: center; justify-content: center;">
+                            🏋️</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">¡Hora de entrenar!</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">Tu entrenamiento
+                                del día 15 te espera</div>
+                            <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">Hace
+                                2 horas</div>
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; gap: var(--spacing-md); padding: var(--spacing-md); border-bottom: 1px solid var(--border-color);">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(0,200,83,0.2); display: flex; align-items: center; justify-content: center;">
+                            🏆</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">¡Nuevo logro desbloqueado!</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">Completaste 2
+                                semanas del reto</div>
+                            <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">Ayer
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/ai-assistant.js"></script>
+    <script>
+        // Content tabs switching
+        document.querySelectorAll('.tabs .tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update tabs
+                document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Show/hide content
+                const target = tab.dataset.tab;
+                document.getElementById('entrenamientos').style.display = target === 'entrenamientos' ? 'grid' : 'none';
+                document.getElementById('nutricion').style.display = target === 'nutricion' ? 'block' : 'none';
+                document.getElementById('recursos').style.display = target === 'recursos' ? 'block' : 'none';
+
+                // Show/hide filter for videos
+                document.querySelector('.content-filter').style.display = target === 'entrenamientos' ? 'flex' : 'none';
+            });
+        });
+
+        // Filter tags
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+            });
+        });
+
+        function toggleNotifications() {
+            document.getElementById('notificationsModal').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>
